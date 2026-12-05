@@ -1,34 +1,37 @@
-﻿<div class="container d-flex justify-content-center align-items-center min-vh-100">
+﻿@using MyMVC.Dto
+@model UserDto
+
+<div>@ViewBag.ErrorMessage</div>
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100" asp-action="CreateUser">
     <div class="card shadow p-4" style="width: 100%; max-width: 400px;">
 
         <h3 class="text-center mb-4">Create Account</h3>
 
-        <form>
+        <form asp-action="CreateUser">
             <div class="mb-3">
                 <label for="name" class="form-label">Full Name</label>
-                <input type="text" class="form-control" id="name"
+                <input type="text" class="form-control" id="name" name="Name" asp-for="Name" 
                        placeholder="Enter your full name">
             </div>
 
             <div class="mb-3">
                 <label for="email" class="form-label">Email Address</label>
-                <input type="email" class="form-control" id="email"
+                <input type="email" class="form-control" id="email" name="Email" asp-for="Email"
                        placeholder="Enter your email">
             </div>
 
             <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
-                <input type="password" class="form-control" id="password"
+                <input type="password" class="form-control" id="password" name="Password" asp-for="Password"
                        placeholder="Create a password">
             </div>
 
-            <button type="submit" class="btn btn-success w-100">
-                Register
-            </button>
+            <input type="submit" class="btn btn-success w-100" value="Submit">
 
             <p class="text-center mt-3 mb-0">
                 Already have an account?
-                <a href="#" class="text-decoration-none">Login</a>
+                <a asp-action="Login" class="text-decoration-none">Login</a>
             </p>
         </form>
 
