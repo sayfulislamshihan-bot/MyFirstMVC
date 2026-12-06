@@ -44,13 +44,11 @@
                                     <td>@product.ProductDescription</td>
                                     <td>@product.ProductPrice</td>
                                     <td class="text-center">
-                                        <a 
-                                           class="btn btn-sm btn-warning me-1">
+                                        <a class="btn btn-sm btn-warning me-1" asp-action="EditProductForm" asp-route-id="@product.Id">
                                             Edit
                                         </a>
 
-                                        <a 
-                                           class="btn btn-sm btn-danger">
+                                        <a class="btn btn-sm btn-danger" asp-action="DeleteProduct" asp-route-id="@product.Id">
                                             Delete
                                         </a>
                                     </td>
