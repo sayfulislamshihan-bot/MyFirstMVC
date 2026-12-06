@@ -9,7 +9,7 @@ namespace MyMVC.Data
         //{
         //}
         public DbSet<User> Users { get; set; }
-        public DbSet<Products> Products { get; set; }
+        public DbSet<Product> Products { get; set; }
     }
 }
 

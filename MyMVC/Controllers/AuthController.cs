@@ -31,9 +31,9 @@ namespace MyMVC.Controllers
                 ViewBag.ErrorMessage = "Kindly fill out all the fields.";
                 return View("Register");
             }
-            var exiastingUser = await _context.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
+            var existingUser = await _context.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
 
-            if(exiastingUser == null)
+            if(existingUser == null)
             {
                 var user = new User
                 {
@@ -64,7 +64,8 @@ namespace MyMVC.Controllers
                 return View("Login");
             }
 
-            var existingUser = await _context.Users.FirstOrDefaultAsync(u => u.Email == dto.Email && u.Password == dto.Password);
+            var existingUser = await _context.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
+
             if(existingUser == null)
             {
                 ViewBag.FaildLoginMessage = "Invalid email or password. Please try again.";

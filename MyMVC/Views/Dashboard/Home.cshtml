@@ -1,18 +1,17 @@
-﻿@{
-    ViewData["Title"] = "Dashboard";
-}
+﻿@using MyMVC.Dto
+@model List<ProductDto>;
 
 <div class="container mt-5">
 
     <!-- Dashboard Header -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
             <h2 class="fw-bold">Product Dashboard</h2>
             <p class="text-muted mb-0">Manage your products here.</p>
         </div>
 
-        <a asp-controller="Product"
-           asp-action="Create"
+        <a
+           asp-action="CreateProductForm"
            class="btn btn-primary">
             <i class="bi bi-plus-circle me-1"></i>
             Add Product
@@ -31,82 +30,37 @@
                             <th>Product Name</th>
                             <th>Description</th>
                             <th>Price</th>
-                            <th>Color</th>
                             <th class="text-center">Actions</th>
                         </tr>
                     </thead>
 
                     <tbody>
+                        @if(Model.Count > 0)
+                        {
+                            foreach(var product in Model)
+                            {                                
+                                <tr>
+                                    <td>@product.ProductName</td>
+                                    <td>@product.ProductDescription</td>
+                                    <td>@product.ProductPrice</td>
+                                    <td class="text-center">
+                                        <a 
+                                           class="btn btn-sm btn-warning me-1">
+                                            Edit
+                                        </a>
 
-                        <!-- Sample Product 1 -->
-                        <tr>
-                            <td>Laptop</td>
-                            <td>High performance laptop</td>
-                            <td>$1200</td>
-                            <td>Black</td>
-                            <td class="text-center">
-                                <a asp-controller="Product"
-                                   asp-action="Edit"
-                                   asp-route-id="1"
-                                   class="btn btn-sm btn-warning me-1">
-                                    Edit
-                                </a>
-
-                                <a asp-controller="Product"
-                                   asp-action="Delete"
-                                   asp-route-id="1"
-                                   class="btn btn-sm btn-danger">
-                                    Delete
-                                </a>
-                            </td>
-                        </tr>
-
-                        <!-- Sample Product 2 -->
-                        <tr>
-                            <td>Smartphone</td>
-                            <td>Latest Android smartphone</td>
-                            <td>$800</td>
-                            <td>Blue</td>
-                            <td class="text-center">
-                                <a asp-controller="Product"
-                                   asp-action="Edit"
-                                   asp-route-id="2"
-                                   class="btn btn-sm btn-warning me-1">
-                                    Edit
-                                </a>
-
-                                <a asp-controller="Product"
-                                   asp-action="Delete"
-                                   asp-route-id="2"
-                                   class="btn btn-sm btn-danger">
-                                    Delete
-                                </a>
-                            </td>
-                        </tr>
-
-                        <!-- Sample Product 3 -->
-                        <tr>
-                            <td>Headphones</td>
-                            <td>Wireless noise cancelling headphones</td>
-                            <td>$150</td>
-                            <td>White</td>
-                            <td class="text-center">
-                                <a asp-controller="Product"
-                                   asp-action="Edit"
-                                   asp-route-id="3"
-                                   class="btn btn-sm btn-warning me-1">
-                                    Edit
-                                </a>
-
-                                <a asp-controller="Product"
-                                   asp-action="Delete"
-                                   asp-route-id="3"
-                                   class="btn btn-sm btn-danger">
-                                    Delete
-                                </a>
-                            </td>
-                        </tr>
-
+                                        <a 
+                                           class="btn btn-sm btn-danger">
+                                            Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <h4>No products are available</h4>
+                        }
                     </tbody>
 
                 </table>
