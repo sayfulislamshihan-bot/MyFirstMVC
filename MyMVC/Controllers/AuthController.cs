@@ -1,8 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using MyMVC.Data;
 using MyMVC.Dto;
 using MyMVC.Models;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
 
 namespace MyMVC.Controllers
 {
@@ -73,8 +77,46 @@ namespace MyMVC.Controllers
             }
             else
             {
+                var token = GenarateJwtToken(dto);//Jwt token is generated and stored in the cookie. The cookie is sent to the client and the client sends it back with every request. The server verifies the token and grants access to protected resources.
+
+                Response.Cookies.Append("jwt_key", token, new CookieOptions //CookieOptions is used to set the properties of the cookie. It is used to set the expiration time, secure flag, httpOnly flag, etc. "jwt_key" -> Name of the cookie, token -> Value of the cookie
+                {
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.Strict,
+                    Expires = DateTime.UtcNow.AddMinutes(30)
+                });
+
                 return RedirectToAction("Home", "Dashboard");
             }
+        }
+
+        public IActionResult LogoutUser()
+        {
+            Response.Cookies.Delete("jwt_key");
+            return RedirectToAction("Login");
+        }
+
+
+        public string GenarateJwtToken(UserDto dto)
+        {
+            var jwtHandler = new JwtSecurityTokenHandler();//Validate the jwt token
+            var key = Encoding.UTF8.GetBytes("EeZGgp1w9aTNdhzm7vMngrkj86pr0xkH2BSZa9NaCR3");//Used the key to generate JWT and later matched to verify the token
+
+            var tokenDescriptor = new SecurityTokenDescriptor//Blueprint of JWT
+            {
+                Subject = new ClaimsIdentity(new[]
+                {
+                    new Claim(ClaimTypes.Name, dto.Email),
+                }),
+                Expires = DateTime.UtcNow.AddMinutes(30),
+                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
+            };
+
+            var token = jwtHandler.CreateToken(tokenDescriptor);//Creation of JWT
+
+            return jwtHandler.WriteToken(token);
+
         }
     }
 }

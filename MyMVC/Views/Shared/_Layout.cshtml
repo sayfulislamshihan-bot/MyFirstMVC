@@ -26,6 +26,12 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
+                        @if(User!.Identity!.IsAuthenticated)
+                        {
+                            <li class="nav-item btn-primary  ">
+                                <a class="nav-link text-dark " asp-area="" asp-controller="Auth" asp-action="LogoutUser">Logout</a>
+                            </li>    
+                        }
                     </ul>
                 </div>
             </div>
